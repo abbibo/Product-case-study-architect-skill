@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "verve-ui-design-system",
+  "metadata": {
+    "name": "Verve UI",
+    "positioning_statement": "Three-tier tokenized React component system unifying multi-squad SaaS surfaces with WCAG 2.2 AA built in.",
+    "category": "Enterprise Design System",
+    "industry": "Developer Infrastructure / SaaS",
+    "platform": ["Web"],
+    "product_status": "shipped_live",
+    "role": "Design Systems Lead / Senior Product Designer",
+    "solo_ownership": ["Legacy UI drift audit", "3-tier token taxonomy", "Button & Modal specs", "Storybook handoff docs"],
+    "team": ["1 Product Designer", "2 Frontend Engineers", "1 QA"],
+    "timeline": "6 weeks",
+    "visual_direction": "enterprise_design_system",
+    "nda_status": "public",
+    "repository_url_or_path": "tests/fixtures/design-system"
+  },
+  "classification_summary": {
+    "tech_stack": ["React", "TypeScript", "Storybook", "CSS Custom Properties"],
+    "screens": [
+      { "name": "ButtonStory", "route": "/primitives/button", "status": "implemented", "source": "src/components/Button/Button.stories.tsx" }
+    ],
+    "features": [
+      { "name": "Three-Tier Design Tokens", "status": "implemented", "evidence_source": "tokens/tokens.json" },
+      { "name": "Accessible Button & Modal Primitives", "status": "implemented", "evidence_source": "src/components/Button/Button.tsx" },
+      { "name": "Automated Adoption Telemetry", "status": "planned_or_inferred", "evidence_source": "Pending external repo scanner" }
+    ]
+  },
+  "problem_definition": {
+    "user_problem": "Switching between SaaS modules exposed inconsistent buttons, colors, and missing keyboard dialog support.",
+    "business_problem": "Feature squads rebuilt shared controls manually and shipped late accessibility regressions.",
+    "problem_statement": "Product squads need shared accessible UI primitives and semantic tokens because organic CSS drift slows shipping and breaks keyboard users.",
+    "hmw_questions": ["How might we establish one WCAG-compliant UI foundation that squads adopt incrementally without halting feature releases?"],
+    "constraints": ["No feature freeze", "Preserve live customer workflows", "WCAG 2.2 AA compliance by default"]
+  },
+  "user_segments": [
+    {
+      "name": "Product Frontend Engineer",
+      "is_hypothesis": true,
+      "jtbd": "When building a new modal or form flow, I want drop-in accessible primitives so I don't hand-code focus traps.",
+      "goals": ["Import typed primitives cleanly", "Rely on semantic color tokens"],
+      "frustrations": ["Guessing hex codes", "Detaching brittle Figma variants"]
+    }
+  ],
+  "design_decisions": [
+    {
+      "id": "DEC-01",
+      "title": "Foundation-First Incremental Adoption vs. Big-Bang App Rewrite",
+      "problem": "Eliminating component drift without disrupting active product users or delivery.",
+      "options_considered": ["Big-Bang Rewrite", "Figma Kit Only", "Token-First Incremental System"],
+      "selected_option": "Token-First Incremental System",
+      "selection_rationale": "Allows drop-in adoption screen-by-screen while preserving live familiarity.",
+      "rejection_rationale": "Big-bang rewrites stall teams; Figma-only kits drift immediately in code.",
+      "is_reconstructed": false
+    },
+    {
+      "id": "DEC-02",
+      "title": "Three-Layer Semantic Tokens vs. Single-Layer Color Palette",
+      "problem": "Decoupling brand hex values from interactive states and accessibility contrast.",
+      "options_considered": ["Flat Color Variables", "Primitive -> Semantic -> Component Tokens"],
+      "selected_option": "Primitive -> Semantic -> Component Tokens",
+      "selection_rationale": "Enables safe theme updates and verifiable contrast pairings across variants.",
+      "rejection_rationale": "Flat palette variables require sweeping manual refactors when intent changes.",
+      "is_reconstructed": false
+    }
+  ],
+  "assets": [
+    { "path": "assets/components/button-variants.svg", "asset_type": "component_preview", "represents": "Button variant matrix", "is_mockup": false }
+  ],
+  "outcomes": {
+    "validation_performed": false,
+    "validation_summary": "Component accessibility and token parity QA verified; cross-repo squad adoption telemetry pending.",
+    "items": [
+      {
+        "metric_or_outcome": "WCAG 2.2 AA Primitive Parity",
+        "value": "Contrast >= 6.6:1",
+        "verification_status": "verified",
+        "detail": "Modal aria-modal/Esc, Button aria-busy, and focus-visible tokens verified in source.",
+        "evidence_id": "EV-004"
+      },
+      {
+        "metric_or_outcome": "Cross-Squad Adoption Velocity (HEART)",
+        "value": "Pending telemetry",
+        "verification_status": "unverified_hypothesis",
+        "detail": "Requires automated import tracking across consuming repos.",
+        "evidence_id": "EV-007"
+      }
+    ]
+  },
+  "evidence_ids": ["EV-001", "EV-002", "EV-003", "EV-004", "EV-005", "EV-006", "EV-007"]
+}

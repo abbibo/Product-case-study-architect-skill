@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://product-case-study-architect.local/schemas/evidence.schema.json",
+  "title": "Case Study Evidence Register",
+  "description": "Traceability register mapping every factual claim in a product design case study to a verified source or explicit hypothesis.",
+  "type": "object",
+  "required": ["schema_version", "project_id", "generated_at", "claims"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 8
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim",
+          "category",
+          "source_type",
+          "source_ref",
+          "confidence",
+          "verification_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^EV-[0-9]{3,}$"
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 10
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "product_capability",
+              "user_research",
+              "problem_evidence",
+              "competitive_fact",
+              "design_decision",
+              "ui_or_token",
+              "accessibility",
+              "validation_or_metric",
+              "role_or_timeline"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "repo_evidence",
+              "user_input",
+              "supplied_document",
+              "verified_public_source",
+              "explicit_inference"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 3
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "user_reported",
+              "unverified_hypothesis",
+              "unavailable_or_nda"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

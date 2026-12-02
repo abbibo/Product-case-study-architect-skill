@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "atelier-kestrel-web",
+  "metadata": {
+    "name": "Atelier Kestrel",
+    "positioning_statement": "Editorial architectural lighting flagship combining gallery art direction with accessible trade specifications.",
+    "category": "Editorial & B2B Brand Website",
+    "industry": "Architecture & Lighting",
+    "platform": ["Web"],
+    "product_status": "shipped_live",
+    "role": "Lead Web & UX/UI Designer",
+    "solo_ownership": ["Accessibility & Astro audit", "Dual editorial/trade IA", "Design tokens", "Responsive templates"],
+    "team": ["1 Designer", "1 Frontend Engineer"],
+    "timeline": "5 weeks",
+    "visual_direction": "experimental_creative",
+    "nda_status": "public",
+    "repository_url_or_path": "tests/fixtures/marketing-website"
+  },
+  "classification_summary": {
+    "tech_stack": ["Astro", "CSS Custom Properties"],
+    "screens": [
+      { "name": "LandingPage", "route": "/", "status": "implemented", "source": "src/pages/index.astro" },
+      { "name": "CollectionDetail", "route": "/collections/[slug]", "status": "implemented", "source": "src/pages/collections/[slug].astro" },
+      { "name": "TradeInquiries", "route": "/trade-inquiries", "status": "implemented", "source": "src/pages/trade-inquiries.astro" }
+    ],
+    "features": [
+      { "name": "Editorial Flagship & Collection Showcase", "status": "implemented", "evidence_source": "src/pages/index.astro" },
+      { "name": "Public Monospace Spec Sheet Band", "status": "implemented", "evidence_source": "src/pages/collections/[slug].astro" },
+      { "name": "Structured Trade Inquiry Form", "status": "implemented", "evidence_source": "src/pages/trade-inquiries.astro" }
+    ]
+  },
+  "problem_definition": {
+    "user_problem": "Specifying architects needed fast dimensions, finishes, and CAD access without fighting heavy scripts or login gates.",
+    "business_problem": "Unstructured inquiry forms caused multi-day quoting back-and-forth with sales coordinators.",
+    "problem_statement": "Interior architects and buyers need immediate specification clarity inside an editorial brand showcase because burying technical data slows project quotes.",
+    "hmw_questions": ["How might we deliver gallery-grade architectural storytelling that surfaces technical specs in two clicks or fewer?"],
+    "constraints": ["Fast static Astro loads on job sites", "WCAG 2.2 AA contrast & zoom", "High-craft `#f7f7f7`/`#101010` aesthetic"]
+  },
+  "user_segments": [
+    {
+      "name": "Specifying Interior Architect",
+      "is_hypothesis": true,
+      "jtbd": "When sourcing lighting for client boards, I want instant dimensions and patina options without registering first.",
+      "goals": ["Verify technical wattage & IP rating", "Request trade lead-time quotes"],
+      "frustrations": ["Login walls before specs", "Disabled mobile pinch-zoom", "Low-contrast captions"]
+    }
+  ],
+  "design_decisions": [
+    {
+      "id": "DEC-01",
+      "title": "Public Spec Band on Collection Pages vs. Gated Trade Portal",
+      "problem": "Exposing technical dimensions without blocking quick verification.",
+      "options_considered": ["Login-Gated Portal", "Unstyled PDF Directory", "Public Monospace Spec Band"],
+      "selected_option": "Public Monospace Spec Band",
+      "selection_rationale": "Pairs spatial photography with instant engineering specs on one URL.",
+      "rejection_rationale": "Login gates cause premature abandonment; separate PDFs lose aesthetic context.",
+      "is_reconstructed": true
+    },
+    {
+      "id": "DEC-02",
+      "title": "Native Scroll + Reduced Motion vs. Heavy WebGL Scroll-Jacking",
+      "problem": "Maintaining editorial poise without slowing mobile job-site browsing.",
+      "options_considered": ["WebGL Scroll-Jacking", "Native Scroll + Reduced-Motion CSS"],
+      "selected_option": "Native Scroll + Reduced-Motion CSS",
+      "selection_rationale": "Delivers instant Astro paint and respects accessibility preferences.",
+      "rejection_rationale": "Heavy canvases penalize cellular speeds and disrupt native scrolling.",
+      "is_reconstructed": true
+    }
+  ],
+  "assets": [
+    { "path": "public/images/hero-mockup.png", "asset_type": "mockup", "represents": "Desktop flagship hero mockup", "is_mockup": true },
+    { "path": "public/images/mobile-collection.png", "asset_type": "product_screen", "represents": "Responsive mobile collection view", "is_mockup": false }
+  ],
+  "outcomes": {
+    "validation_performed": false,
+    "validation_summary": "Codebase & WCAG 2.2 AA audit verified; conversion and usability telemetry pending.",
+    "items": [
+      {
+        "metric_or_outcome": "WCAG 2.2 AA Viewport & Contrast Fix",
+        "value": "Contrast >= 6.5:1",
+        "verification_status": "verified",
+        "detail": "Removed user-scalable=no and shifted muted ink token to #595959.",
+        "evidence_id": "EV-004"
+      },
+      {
+        "metric_or_outcome": "Trade Inquiry Completion (HEART)",
+        "value": "Pending telemetry",
+        "verification_status": "unverified_hypothesis",
+        "detail": "Requires analytics instrumentation and 5-architect usability check.",
+        "evidence_id": "EV-007"
+      }
+    ]
+  },
+  "evidence_ids": ["EV-001", "EV-002", "EV-003", "EV-004", "EV-005", "EV-006", "EV-007"]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "ledgerflow-saas",
+  "generated_at": "2026-11-30T00:00:00Z",
+  "claims": [
+    {
+      "id": "EV-001",
+      "claim": "Next.js beta implements /approvals, /invoices, and /api/invoices endpoints.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/saas-dashboard/src/app/approvals/page.tsx",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-002",
+      "claim": "PM-supplied synthesis of 6 stakeholders (2 admins, 2 approvers, 2 submitters) showed cross-tab lookup friction.",
+      "category": "user_research",
+      "source_type": "supplied_document",
+      "source_ref": "tests/fixtures/saas-dashboard/docs/pm-interview-synthesis.md",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-003",
+      "claim": "Prisma schema includes thresholdRuleV2 placeholder flag for deferred multi-tier approval thresholds.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/saas-dashboard/prisma/schema.prisma",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-004",
+      "claim": "RBAC defines 4 roles and blocks self-approval in canApproveInvoice.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/saas-dashboard/src/lib/rbac.ts",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-005",
+      "claim": "Phased rollout shipped linear 2-step approval first to prevent misconfigured rule trees in beta.",
+      "category": "design_decision",
+      "source_type": "user_input",
+      "source_ref": "Product scope decision recorded during beta prioritization",
+      "confidence": "high",
+      "verification_status": "user_reported"
+    },
+    {
+      "id": "EV-006",
+      "claim": "ApprovalDrawer preserves review notes on error and exposes retry button and aria-busy.",
+      "category": "ui_or_token",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/saas-dashboard/src/components/ApprovalDrawer.tsx",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-007",
+      "claim": "Semantic status tokens maintain WCAG 2.2 AA contrast for Approved and Rejected badges.",
+      "category": "accessibility",
+      "source_type": "repo_evidence",
+      "source_ref": "LedgerFlow color tokens specification",
+      "confidence": "medium",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-008",
+      "claim": "Drawer approval speed and rejection rework reduction remain unvalidated hypotheses awaiting 5-approver usability testing.",
+      "category": "validation_or_metric",
+      "source_type": "explicit_inference",
+      "source_ref": "HEART Task Success hypothesis",
+      "confidence": "low",
+      "verification_status": "unverified_hypothesis"
+    }
+  ]
+}

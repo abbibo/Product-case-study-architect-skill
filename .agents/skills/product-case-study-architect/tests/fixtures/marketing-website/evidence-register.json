@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "atelier-kestrel-web",
+  "generated_at": "2026-11-30T00:00:00Z",
+  "claims": [
+    {
+      "id": "EV-001",
+      "claim": "Astro website implements flagship landing, collection specification detail, and trade inquiry routes.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/marketing-website/src/pages/",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-002",
+      "claim": "Dual visitor workflow (mood browsing vs technical specification download) is inferred from collection and inquiry route split.",
+      "category": "user_research",
+      "source_type": "explicit_inference",
+      "source_ref": "Information architecture and competitive studio benchmark analysis",
+      "confidence": "medium",
+      "verification_status": "unverified_hypothesis"
+    },
+    {
+      "id": "EV-003",
+      "claim": "Viewport meta permits free mobile pinch-zoom without user-scalable=no lock.",
+      "category": "accessibility",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/marketing-website/src/pages/index.astro#L6",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-004",
+      "claim": "Muted ink token #595959 on #f7f7f7 paper passes WCAG 2.2 AA contrast (>6.5:1) replacing sub-3:1 light gray.",
+      "category": "accessibility",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/marketing-website/src/styles/tokens.css#L4-L5",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-005",
+      "claim": "Trade inquiry route captures target install quarter alongside structured inquiry submission.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/marketing-website/src/pages/trade-inquiries.astro",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-006",
+      "claim": "Public spec band vs gated trade portal represents a reconstructed design exploration.",
+      "category": "design_decision",
+      "source_type": "explicit_inference",
+      "source_ref": "Reconstructed design trade-off analysis",
+      "confidence": "medium",
+      "verification_status": "unverified_hypothesis"
+    },
+    {
+      "id": "EV-007",
+      "claim": "Trade inquiry completion rate and CAD/IES spec downloads await live analytics instrumentation.",
+      "category": "validation_or_metric",
+      "source_type": "explicit_inference",
+      "source_ref": "HEART Engagement & Task Success measurement plan",
+      "confidence": "low",
+      "verification_status": "unverified_hypothesis"
+    }
+  ]
+}

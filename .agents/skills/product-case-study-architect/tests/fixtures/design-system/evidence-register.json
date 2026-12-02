@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "verve-ui-design-system",
+  "generated_at": "2026-11-30T00:00:00Z",
+  "claims": [
+    {
+      "id": "EV-001",
+      "claim": "Verve UI implements Button, Modal, Storybook stories, CSS variables, and tokens.json.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/design-system/src/",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-002",
+      "claim": "Three-tier primitive, semantic, and component token hierarchy exists in tokens/tokens.json mapped to variables.css.",
+      "category": "ui_or_token",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/design-system/tokens/tokens.json",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-003",
+      "claim": "Pod opted for incremental foundation-first adoption rather than a big-bang rewrite to protect active customer workflows.",
+      "category": "design_decision",
+      "source_type": "user_input",
+      "source_ref": "Architecture decision captured with 2 core frontend engineers",
+      "confidence": "high",
+      "verification_status": "user_reported"
+    },
+    {
+      "id": "EV-004",
+      "claim": "Modal implements role=dialog, aria-modal=true, aria-labelledby, Esc key handler, and reduced-motion fallback.",
+      "category": "accessibility",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/design-system/src/components/Modal/Modal.tsx",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-005",
+      "claim": "Button defines 40px/44px heights, aria-busy loading state, and 2px focus-visible outline.",
+      "category": "accessibility",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/design-system/src/components/Button/Button.tsx",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-006",
+      "claim": "Storybook stories document primary and loading states matching Button.tsx props.",
+      "category": "ui_or_token",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/design-system/src/components/Button/Button.stories.tsx",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-007",
+      "claim": "Cross-repo developer adoption velocity metrics await automated package import telemetry.",
+      "category": "validation_or_metric",
+      "source_type": "explicit_inference",
+      "source_ref": "HEART Adoption measurement plan",
+      "confidence": "low",
+      "verification_status": "unverified_hypothesis"
+    }
+  ]
+}

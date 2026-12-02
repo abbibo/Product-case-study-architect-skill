@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "careloop-mobile",
+  "generated_at": "2026-11-30T00:00:00Z",
+  "claims": [
+    {
+      "id": "EV-001",
+      "claim": "Expo React Native app implements time-grouped Today schedule and Dose detail routes.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/mobile-app/app/(tabs)/index.tsx",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-002",
+      "claim": "Schedule screen frequency editor uses local React state with persistence TODO.",
+      "category": "product_capability",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/mobile-app/app/schedule.tsx#L6",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-003",
+      "claim": "Current code models pending and overdue statuses without an intermediate snoozed state.",
+      "category": "problem_evidence",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/mobile-app/app/(tabs)/index.tsx#L7-L8",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-004",
+      "claim": "DoseCard action badge is 32x32, below Apple HIG 44x44pt and M3 48x48dp touch target guidance, and overdue relies on red #dc2626.",
+      "category": "accessibility",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/mobile-app/components/DoseCard.tsx#L17-L18",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-005",
+      "claim": "Empty dose list renders plain text without an actionable setup CTA.",
+      "category": "problem_evidence",
+      "source_type": "repo_evidence",
+      "source_ref": "tests/fixtures/mobile-app/app/(tabs)/index.tsx#L15-L17",
+      "confidence": "high",
+      "verification_status": "verified"
+    },
+    {
+      "id": "EV-006",
+      "claim": "User segments and behavioral frustrations are hypothesis-based proto-personas pending field interviews.",
+      "category": "user_research",
+      "source_type": "explicit_inference",
+      "source_ref": "Retrospective codebase and heuristic audit (no live interviews conducted)",
+      "confidence": "medium",
+      "verification_status": "unverified_hypothesis"
+    },
+    {
+      "id": "EV-007",
+      "claim": "Single-tap confirmation with 5s Undo vs modal confirmation represents a reconstructed design exploration.",
+      "category": "design_decision",
+      "source_type": "explicit_inference",
+      "source_ref": "Reconstructed design trade-off analysis against Nielsen Heuristic #3",
+      "confidence": "medium",
+      "verification_status": "unverified_hypothesis"
+    },
+    {
+      "id": "EV-008",
+      "claim": "Task completion rate and Day-14 caregiver retention targets remain unvalidated hypotheses awaiting 5-user usability testing.",
+      "category": "validation_or_metric",
+      "source_type": "explicit_inference",
+      "source_ref": "HEART/GSM measurement protocol",
+      "confidence": "low",
+      "verification_status": "unverified_hypothesis"
+    }
+  ]
+}

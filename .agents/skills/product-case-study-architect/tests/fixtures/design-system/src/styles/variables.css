@@ -1,0 +1,19 @@
+:root {
+  --verve-blue-600: #1d4ed8;
+  --verve-slate-900: #0f172a;
+  --verve-action-primary-bg: var(--verve-blue-600);
+  --verve-action-primary-text: #ffffff;
+  --verve-border-default: #64748b;
+  --verve-radius-md: 8px;
+  --verve-btn-height-md: 40px;
+  --verve-btn-height-lg: 44px;
+}
+
+.verve-btn:focus-visible {
+  outline: 2px solid var(--verve-blue-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verve-modal { transition: none; }
+}

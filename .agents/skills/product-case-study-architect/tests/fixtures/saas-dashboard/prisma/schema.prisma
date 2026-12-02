@@ -1,0 +1,7 @@
+model Invoice {
+  id           String @id
+  submitterId  String
+  approverId   String?
+  status       String
+  thresholdRuleV2 Boolean @default(false)
+}

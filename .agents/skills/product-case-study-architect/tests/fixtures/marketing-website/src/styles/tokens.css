@@ -1,0 +1,13 @@
+:root {
+  --bg-paper: #f7f7f7;
+  --bg-dark-zone: #101010;
+  --ink-primary: #101010;
+  --ink-muted: #595959;
+  --accent-brass: #8a6534;
+  --font-display: "Sofia Sans Condensed", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

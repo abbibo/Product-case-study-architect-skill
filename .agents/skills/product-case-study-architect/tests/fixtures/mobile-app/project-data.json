@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "careloop-mobile",
+  "metadata": {
+    "name": "CareLoop",
+    "positioning_statement": "Calm cross-platform medication check-in app aligning older adults and remote family caregivers.",
+    "category": "Consumer Health Mobile App",
+    "industry": "HealthTech",
+    "platform": ["iOS", "Android"],
+    "product_status": "mvp",
+    "role": "Lead Product Designer",
+    "solo_ownership": ["Codebase UX audit", "Ergonomics & WCAG review", "Flow architecture", "Decision log"],
+    "team": ["1 Product Designer", "2 React Native Engineers"],
+    "timeline": "4-week MVP + 1-week UX audit",
+    "visual_direction": "mobile_first",
+    "nda_status": "public",
+    "repository_url_or_path": "tests/fixtures/mobile-app"
+  },
+  "classification_summary": {
+    "tech_stack": ["Expo", "React Native", "TypeScript"],
+    "screens": [
+      { "name": "TodayScreen", "route": "/(tabs)", "status": "implemented", "source": "app/(tabs)/index.tsx" },
+      { "name": "ScheduleScreen", "route": "/schedule", "status": "partially_implemented", "source": "app/schedule.tsx" },
+      { "name": "DoseDetailScreen", "route": "/dose/[id]", "status": "implemented", "source": "app/dose/[id].tsx" }
+    ],
+    "features": [
+      { "name": "Daily Dose Timeline", "status": "implemented", "evidence_source": "app/(tabs)/index.tsx" },
+      { "name": "Recurring Schedule Persistence", "status": "partially_implemented", "evidence_source": "app/schedule.tsx" },
+      { "name": "48dp Touch Target + Undo Toast", "status": "proposed_improvement", "evidence_source": "components/DoseCard.tsx" }
+    ]
+  },
+  "problem_definition": {
+    "user_problem": "Care recipients face small 32px targets and color-only alerts while caregivers lack clear snooze vs. missed distinctions.",
+    "business_problem": "Early adherence ambiguity erodes trust within week 1 and pushes families back to phone calls.",
+    "problem_statement": "Older adults and family caregivers need unambiguous, low-effort dose confirmation because compact UI targets and missing snooze states cause accidental taps and false alarms.",
+    "hmw_questions": [
+      "How might we make daily dose confirmation effortless for older adults while giving remote caregivers calm visibility?"
+    ],
+    "constraints": ["44pt/48dp mobile ergonomics", "Offline home connectivity", "MVP single-sprint scope"]
+  },
+  "user_segments": [
+    {
+      "name": "Older Adult Care Recipient",
+      "is_hypothesis": true,
+      "jtbd": "When taking morning prescriptions, I want one clear tap without tiny buttons so I stay independent.",
+      "goals": ["Verify right dose quickly", "Reverse accidental taps easily"],
+      "frustrations": ["Small tap targets", "Color-only overdue badges"],
+      "accessibility_needs": ["Large touch targets >=48dp", "Dynamic Type scaling", "Non-color state cues"]
+    }
+  ],
+  "design_decisions": [
+    {
+      "id": "DEC-01",
+      "title": "Chronological Time-Bucket List vs. Calendar Grid + Swipe Gestures",
+      "problem": "Scanning today's remaining doses quickly on 375px viewports.",
+      "options_considered": ["7-Day Calendar Grid", "Swipe-Right Gesture Only", "Chronological Time-Bucket List"],
+      "selected_option": "Chronological Time-Bucket List",
+      "selection_rationale": "Preserves linear scan order and supports explicit >=48dp tap buttons.",
+      "rejection_rationale": "Calendar grids compress tap cells; swipe-only fails WCAG 2.2 SC 2.5.7.",
+      "is_reconstructed": true
+    },
+    {
+      "id": "DEC-02",
+      "title": "One-Tap Confirmation + 5s Undo vs. Mandatory Modal",
+      "problem": "Preventing mis-taps without doubling daily friction.",
+      "options_considered": ["Mandatory Confirmation Modal", "One-Tap + 5s Undo Toast"],
+      "selected_option": "One-Tap + 5s Undo Toast",
+      "selection_rationale": "Reduces daily tap count while satisfying Nielsen Heuristic #3 recovery.",
+      "rejection_rationale": "Repetitive modals cause blind dismissal across 4-6 daily doses.",
+      "is_reconstructed": true
+    }
+  ],
+  "assets": [
+    { "path": "assets/screens/home-screen.png", "asset_type": "product_screen", "represents": "Today dose timeline screen", "is_mockup": false },
+    { "path": "assets/diagrams/careloop-flow.svg", "asset_type": "diagram", "represents": "Dose confirmation flow diagram", "is_mockup": false }
+  ],
+  "outcomes": {
+    "validation_performed": false,
+    "validation_summary": "Static codebase & heuristic audit completed; 5-user usability testing pending.",
+    "items": [
+      {
+        "metric_or_outcome": "Codebase Ergonomics & State Audit",
+        "value": "3 issues logged",
+        "verification_status": "verified",
+        "detail": "32px touch target, color-only alert, and empty-state CTA gap identified.",
+        "evidence_id": "EV-004"
+      },
+      {
+        "metric_or_outcome": "First-try Check-Off Task Success (HEART)",
+        "value": "Pending test",
+        "verification_status": "unverified_hypothesis",
+        "detail": "Awaiting 5-participant moderated usability study.",
+        "evidence_id": "EV-008"
+      }
+    ]
+  },
+  "evidence_ids": ["EV-001", "EV-002", "EV-003", "EV-004", "EV-005", "EV-006", "EV-007", "EV-008"]
+}

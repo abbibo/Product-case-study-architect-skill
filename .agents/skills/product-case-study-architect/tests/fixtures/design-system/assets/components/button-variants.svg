@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="880" height="260">
+  <rect width="880" height="260" fill="#f8fafc"/>
+  <rect x="40" y="96" width="170" height="44" rx="8" fill="#1d4ed8"/>
+  <text x="125" y="123" fill="#ffffff" text-anchor="middle" font-size="14">Primary (44px)</text>
+  <rect x="240" y="96" width="170" height="44" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="325" y="123" fill="#0f172a" text-anchor="middle" font-size="14">Secondary</text>
+  <rect x="440" y="96" width="170" height="44" rx="8" fill="transparent"/>
+  <text x="525" y="123" fill="#1d4ed8" text-anchor="middle" font-size="14">Ghost</text>
+  <rect x="640" y="96" width="170" height="44" rx="8" fill="#dc2626"/>
+  <text x="725" y="123" fill="#ffffff" text-anchor="middle" font-size="14">Danger</text>
+</svg>

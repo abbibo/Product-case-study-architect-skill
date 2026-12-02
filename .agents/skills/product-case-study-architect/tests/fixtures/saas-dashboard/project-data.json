@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "ledgerflow-saas",
+  "metadata": {
+    "name": "LedgerFlow",
+    "positioning_statement": "Multi-role B2B invoice approval platform uniting compliance guardrails with contextual queue review.",
+    "category": "B2B FinOps SaaS",
+    "industry": "FinTech",
+    "platform": ["Web"],
+    "product_status": "beta",
+    "role": "Senior Product Designer",
+    "solo_ownership": ["Codebase RBAC UX audit", "Interview synthesis", "Edge-case governance", "Drawer interaction design"],
+    "team": ["1 Product Designer", "1 PM", "2 Engineers", "1 QA"],
+    "timeline": "8 weeks",
+    "visual_direction": "modern_saas",
+    "nda_status": "public",
+    "repository_url_or_path": "tests/fixtures/saas-dashboard"
+  },
+  "classification_summary": {
+    "tech_stack": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    "screens": [
+      { "name": "ApprovalsPage", "route": "/approvals", "status": "implemented", "source": "src/app/approvals/page.tsx" },
+      { "name": "InvoicesPage", "route": "/invoices", "status": "implemented", "source": "src/app/invoices/page.tsx" }
+    ],
+    "features": [
+      { "name": "Role-Gated Approval Queue", "status": "implemented", "evidence_source": "src/lib/rbac.ts" },
+      { "name": "Conditional >$10k Threshold Trees", "status": "partially_implemented", "evidence_source": "prisma/schema.prisma" }
+    ]
+  },
+  "problem_definition": {
+    "user_problem": "Approvers switched across tabs to verify PDFs and PO budgets while submitters lacked status visibility.",
+    "business_problem": "Month-end close slowed and self-approval edge cases risked compliance audit exposure.",
+    "problem_statement": "Mid-market finance teams need fast, contextual invoice review with strict role safety because fragmented tools delay close cycles.",
+    "hmw_questions": ["How might we make invoice approval fast and context-complete while guaranteeing audit safety?"],
+    "constraints": ["4 strict RBAC roles", "Desktop 1280px queue density", "8-week beta scope"]
+  },
+  "user_segments": [
+    {
+      "name": "Department Approver",
+      "is_hypothesis": false,
+      "jtbd": "When reviewing queued vendor bills, I want line items and PO context in one drawer so I can approve accurately.",
+      "goals": ["Verify bill validity quickly", "Give clear rejection feedback"],
+      "frustrations": ["Tab switching", "Unclear invoice history"]
+    }
+  ],
+  "design_decisions": [
+    {
+      "id": "DEC-01",
+      "title": "Slide-Over ApprovalDrawer vs. Full-Route Navigation vs. Inline Approve",
+      "problem": "Reviewing line items without losing queue filter context.",
+      "options_considered": ["Inline Table Approve", "Full-Route /approvals/[id]", "Slide-Over ApprovalDrawer"],
+      "selected_option": "Slide-Over ApprovalDrawer",
+      "selection_rationale": "Preserves queue visibility and keyboard Esc control while showing PO context.",
+      "rejection_rationale": "Inline buttons invite blind rubber-stamping; full routes break sequential review flow.",
+      "is_reconstructed": false
+    },
+    {
+      "id": "DEC-02",
+      "title": "Phase 1 Linear 2-Step Escalation vs. Nested AND/OR Rule Builder",
+      "problem": "Shipping reliable routing without orphan invoice risks in beta.",
+      "options_considered": ["Nested Rule Tree Builder", "Linear 2-Step Escalation"],
+      "selected_option": "Linear 2-Step Escalation",
+      "selection_rationale": "Avoids admin misconfiguration while keeping schema ready for Phase 2.",
+      "rejection_rationale": "Complex boolean rules risked orphaned approvals and delayed beta onboarding.",
+      "is_reconstructed": false
+    }
+  ],
+  "assets": [
+    { "path": "public/screens/approvals-screen.png", "asset_type": "product_screen", "represents": "Pending approvals queue", "is_mockup": false }
+  ],
+  "outcomes": {
+    "validation_performed": false,
+    "validation_summary": "PM stakeholder interviews synthesized and beta QA verified; timed usability benchmark pending.",
+    "items": [
+      {
+        "metric_or_outcome": "Self-Approval & RBAC Guardrails",
+        "value": "4 roles enforced",
+        "verification_status": "verified",
+        "detail": "canApproveInvoice and drawer error recovery verified in codebase.",
+        "evidence_id": "EV-004"
+      },
+      {
+        "metric_or_outcome": "Invoice Review Task Speed (HEART)",
+        "value": "Pending benchmark",
+        "verification_status": "unverified_hypothesis",
+        "detail": "Scheduled 5-approver usability test post-beta.",
+        "evidence_id": "EV-008"
+      }
+    ]
+  },
+  "evidence_ids": ["EV-001", "EV-002", "EV-003", "EV-004", "EV-005", "EV-006", "EV-007", "EV-008"]
+}

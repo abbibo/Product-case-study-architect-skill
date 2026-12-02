@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to **Product Case Study Architect** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-11-30
+
+### Added
+
+- Core progressive-disclosure `SKILL.md` implementing the three-layer architecture
+  (Product Intelligence, Design Intelligence, Storytelling Intelligence).
+- Nine methodology and benchmark reference documents in `references/`, including
+  analysis of 9 primary portfolio references and 4 industry UX portfolio guides.
+- Ten reusable Markdown templates in `templates/` covering intake, repository
+  audit, product overview, problem definition, research, competitive analysis,
+  user journeys, design decisions, case study outlines, and final case studies.
+- JSON Schema Draft 2020-12 definitions in `schemas/` (`project-data.schema.json`
+  and `evidence.schema.json`).
+- Pure Python 3 standard-library tooling in `scripts/`:
+  - `inspect-repository.py` (stack, route, component, token, state, auth, and a11y discovery)
+  - `collect-assets.py` (deduplicated media inventory, dimension inspection, gap report)
+  - `validate-case-study.py` (schema validation, anti-fabrication guards, 100-point scorecard)
+- Four full-length domain example case studies in `examples/` (Mobile App, B2B SaaS,
+  Editorial Website, Enterprise Design System).
+- Automated `unittest` suite and 4 synthetic repository fixtures in `tests/`.
+- Workspace & global distribution documentation (`README.md`, `LICENSE`) and
+  packaged ZIP archive.

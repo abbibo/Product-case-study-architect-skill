@@ -1,0 +1,11 @@
+{
+  "name": "@verve-ui/core",
+  "version": "1.0.0",
+  "dependencies": {
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@storybook/react": "^8.4.0",
+    "typescript": "^5.7.0"
+  }
+}
