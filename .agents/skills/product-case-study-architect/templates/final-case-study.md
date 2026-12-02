@@ -41,9 +41,9 @@
 
 ## 04. Research & Discovery: `<Thesis Summary>`
 
-> **Research Transparency Note**: `<State exactly what primary research, code audit, heuristic review, or client synthesis was used—and clearly note any missing user access or testing gaps.>`
+> **Research Transparency Note**: `<State exactly what primary research, code audit, heuristic review, or client synthesis was used—and frame any skipped research honestly as an intentional constraint trade-off (e.g., deadline-driven reliance on heuristics/principles) rather than an oversight.>`
 
-`<Summarize discovery methods executed and why each was chosen.>`
+`<Summarize discovery methods executed, real-world ambiguity navigated, and why each method or compromise was chosen.>`
 
 ---
 
@@ -71,14 +71,18 @@ flowchart LR
 
 ## 07. Ideation, Trade-Offs & Exploration
 
-> **Exploration Note**: `<Mark as documented historical iterations OR explicitly label as Reconstructed Design Exploration if derived retrospectively from code.>`
+> **Exploration Note**: `<Mark as documented historical iterations OR explicitly label as Reconstructed Design Exploration if derived retrospectively from code. Select 3–4 flagship decisions from your 20–30 inventory, pairing Strategic direction with Micro UI craft.>`
 
-### Decision 1: `<Title>`
-- **Problem**: `<Friction addressed>`
-- **Options Considered**: `<Option A>` vs. `<Option B>` vs. **`<Selected Option>`**
-- **Why Selected**: `<Rationale tied to user mental model, accessibility, or system constraints>`
-- **Why Rejected**: `<Explicit flaws of alternatives>`
-- **Resulting Benefit & Trade-off**: `<User gain + technical/business trade-off>`
+### Decision Story 1: `<Clear Title Framing Friction & Resolution>` (`Strategic` + `Micro`)
+- **Hook**: `<One-line tension—what wasn't working or why the obvious path broke>`
+- **Before the Decision**: `<Failed attempts tried first and why each failed>`
+- **The Decision & Rejected Options**: `<Selected Strategic/Micro choice> vs. <Rejected Option A / Option B> — <Why alternatives lost>`
+- **After the Decision**: `<How the flow or UI changed>`
+- **Result & Trade-off**: `<Verified impact or expected cognitive-load/time gain + trade-off accepted>`
+
+### Ambiguity, Compromises & AI Execution *(Include Applicable Parts)*
+- **Constraint & Compromise Handled**: `<How missing docs, tight deadlines, or stakeholder ambiguity was resolved using design principles rather than ideal process>`
+- **AI Product & Execution ("CEO Mindset")**: `<If applicable: how generative/predictive AI was designed into the product flow AND/OR how AI tools (e.g., Figma MCP, AI coding assistants) were directed from vision to working execution>`
 
 ---
 

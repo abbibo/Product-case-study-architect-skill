@@ -5,6 +5,15 @@ All notable changes to **Product Case Study Architect** will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-02
+
+### Added
+
+- **Messy-Project & Ambiguity Framing** across `SKILL.md`, `case-study-patterns.md`, `ux-writing.md`, `project-intake.md`, `design-decisions.md`, and `final-case-study.md` to capture missing PRDs, stakeholder constraints, and intentional research compromises without defensive apologies.
+- **AI-Directed Execution ("CEO Mindset")** covering both designing *for* AI (predictive/generative UX, fallback states, trust) and building *with* AI (directing Figma MCP, AI coding workflows, and functional prototypes).
+- **Strategic-to-Micro Decision Inventory** (`20–30` raw decisions per project, including intentional non-decisions and iterative attempts, paired across `Strategic` direction and `Micro` UI craft).
+- **Six-Part Decision Story Arc** (`Title → Hook → Before → Decision → After → Result`) with a `20–30 → 7–10 → 3–4` flagship selection funnel in `SKILL.md`, `case-study-patterns.md`, `ux-writing.md`, `design-decisions.md`, and `final-case-study.md`.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

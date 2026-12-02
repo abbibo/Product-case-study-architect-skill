@@ -27,6 +27,11 @@
 - **Initial Problem or Opportunity**: `<Why this work started>`
 - **Target Audience**: `<Primary and secondary user groups>`
 - **Known Constraints**: `<Technical, legacy compatibility, time, budget, regulatory>`
+- **Ambiguity & Stakeholder Conditions**: `<e.g., No PRD, unclear goal, over-prescriptive UI handoff, direct dev pairing, compressed deadline>`
+- **Intentional Compromises Made**: `<Steps deliberately skipped/compressed—e.g., deferred usability testing and used heuristic principles to hit release>`
+- **AI Context (If Applicable)**:
+  - **Designing *for* AI**: `<Predictive/generative features, trust/fallback rules, or None>`
+  - **Building *with* AI**: `<AI tools directed from vision to execution—e.g., Figma MCP, AI coding/vibe-coding, functional prototype, or None>`
 - **Desired Case Study Output(s)**:
   - [ ] Discovery Report Only (`01-discovery/`)
   - [ ] Output A: Full Markdown Case Study (`04-final-case-study/case-study.md`)

@@ -1,6 +1,6 @@
 # Product Case Study Architect
 
-**Version:** `1.0.0` · **License:** [MIT](LICENSE) · **Architecture:** Antigravity Progressive-Disclosure Agent Skill
+**Version:** `1.1.0` · **License:** [MIT](LICENSE) · **Architecture:** Antigravity Progressive-Disclosure Agent Skill
 
 An evidence-based UI/UX & Product Design intelligence skill that inspects real codebases, archives, live websites, and design artifacts to produce senior-level product discovery reports, decision logs, written case studies, presentation outlines, and portfolio-ready web experiences.
 
@@ -11,8 +11,8 @@ An evidence-based UI/UX & Product Design intelligence skill that inspects real c
 Rather than generating generic AI templates, **Product Case Study Architect** operates across three sequential intelligence layers:
 
 - **Layer 01 — Product Intelligence**: Inspects actual source files, routes, components, design tokens, roles, APIs, UX states (populated, loading, empty, error), accessibility markers, and visual assets (`scripts/inspect-repository.py`, `scripts/collect-assets.py`). Classifies capabilities strictly as `implemented`, `partially_implemented`, `planned_or_inferred`, or `proposed_improvement`.
-- **Layer 02 — Design Intelligence**: Applies established UX methodologies (NN/g heuristics, Jobs to Be Done, Double Diamond, Service Blueprints, WCAG 2.2 AA, Material Design 3, Apple HIG, HEART/GSM) to frame problems, evaluate trade-offs, and document rejected alternatives without fabricating interviews or metrics.
-- **Layer 03 — Storytelling Intelligence**: Adapts narrative depth (4–14 sections) and visual art direction (`minimal_editorial`, `modern_saas`, `premium_consumer`, `experimental_creative`, `enterprise_design_system`, `mobile_first`, `data_driven`) to produce portfolio-grade deliverables validated against a **100-point Quality Scorecard** (`scripts/validate-case-study.py`).
+- **Layer 02 — Design Intelligence**: Applies established UX methodologies (NN/g heuristics, Jobs to Be Done, Double Diamond, Service Blueprints, WCAG 2.2 AA, Material Design 3, Apple HIG, HEART/GSM), captures messy real-world compromises and AI-directed execution (`For AI` / `With AI`), and mines a **20–30 item Strategic-to-Micro Decision Inventory** without fabricating interviews or metrics.
+- **Layer 03 — Storytelling Intelligence**: Adapts narrative depth (4–14 sections), structures top decisions using the **Six-Part Decision Story Arc** (`Title → Hook → Before → Decision → After → Result`), and selects visual art direction (`minimal_editorial`, `modern_saas`, `premium_consumer`, `experimental_creative`, `enterprise_design_system`, `mobile_first`, `data_driven`) validated against a **100-point Quality Scorecard** (`scripts/validate-case-study.py`).
 
 ### Supported Inputs
 - Local repository directory or `.zip` archive (or cloned GitHub repository)
@@ -51,7 +51,7 @@ Workspace skills live under `.agents/skills/` at the repository root and are aut
             └── tests/
 ```
 
-If installing from `product-case-study-architect-v1.0.0.zip`, extract it directly into `<your-workspace>/.agents/skills/` so `SKILL.md` resolves at `.agents/skills/product-case-study-architect/SKILL.md`.
+If installing from `product-case-study-architect-v1.1.0.zip`, extract it directly into `<your-workspace>/.agents/skills/` so `SKILL.md` resolves at `.agents/skills/product-case-study-architect/SKILL.md`.
 
 ### Option B — Global Installation (Available Across All Workspaces)
 Extract `product-case-study-architect/` into your global Antigravity configuration directory:

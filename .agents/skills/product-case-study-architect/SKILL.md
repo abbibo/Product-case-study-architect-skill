@@ -44,6 +44,13 @@ Use this skill when the user wants to:
   without misrepresenting or silently redesigning the original product.
 - Audit or upgrade an existing case study against senior hiring-manager
   standards and strict anti-fabrication rules.
+- Reframe **messy, ambiguous, or incomplete projects** (missing PRDs, tight
+  deadlines, skipped research, unclear or over-prescriptive stakeholders) around
+  pragmatic trade-offs and real-world adaptability.
+- Capture **AI-directed execution & "CEO mindset"** work—both designing *for* AI
+  (generative/predictive product flows) and building *with* AI (directing AI
+  design-to-code workflows such as Figma MCP or AI coding tools from vision to
+  working software).
 
 ## Input Adaptation Protocol
 
@@ -51,9 +58,14 @@ Users may supply any subset of: a repository/directory/ZIP, live URL, Figma
 link, screenshots, PRDs, briefs, or portfolio reference URLs.
 
 - **Do not stall** when inputs are incomplete. Inspect available artifacts first.
+- **Treat messiness as signal, not defect**: Imperfect, fast-turnaround, or
+  unresearched company work often demonstrates stronger senior judgment than
+  idealized linear case studies when compromises and constraints are documented
+  candidly.
 - Ask concise clarification questions **only** for essential missing facts that
   cannot be observed in files (for example: personal role, timeline, team
-  composition, NDA constraints, or unpublished metrics).
+  composition, ambiguity/stakeholder constraints, AI tooling directed, NDA
+  limits, or unpublished metrics).
 - Record intake state in `project-output/00-intake/project-intake.md` using
   [templates/project-intake.md](templates/project-intake.md).
 
@@ -118,14 +130,33 @@ Load only the references relevant to your current phase:
 
 1. Document IA (sitemap, hierarchy), critical user flows (using Mermaid
    diagrams), UI/token architecture, and accessibility conformance.
-2. Complete [templates/design-decisions.md](templates/design-decisions.md) under
-   `project-output/03-decisions/`. For every major decision, explicitly record:
-   - Original problem
+2. **Strategic-to-Micro Decision Inventory**: Mine the project for **20–30 raw
+   decisions** (including intentional *non-decisions* such as skipping formal
+   research to ship on time, plus iterative attempts) in
+   [templates/design-decisions.md](templates/design-decisions.md) under
+   `project-output/03-decisions/`. Classify each into:
+   - **Strategic Decisions**: Problem reframing, target segment, journey
+     architecture, and screen sequence.
+   - **Micro Decisions**: Element placement, icon vs. text label, microcopy,
+     spacing, and feedback pattern choices (toast vs. banner).
+3. For the shortlisted flagship decisions (**7–10** shortlisted; **3–4** built
+   into full stories), explicitly record:
+   - Original problem & hook (failed attempts / "before" friction)
    - Options considered (including rejected directions)
-   - Selected direction and rationale
+   - Selected direction and rationale ("after" state)
    - Why alternatives were rejected
-   - Expected user benefit and technical/business trade-offs
-3. If historical explorations are unavailable in the repo or docs, label them
+   - Expected user benefit, verified/hypothesized result, and trade-offs
+4. **Messy-Project & Compromise Logging**: When timelines, docs, or stakeholder
+   inputs were imperfect (e.g., skipping formal research due to deadlines and
+   relying on heuristics/design principles, or working from a fixed UI brief),
+   record the **ambiguity faced and intentional compromise made** as active
+   decision-making rather than a passive gap.
+5. **AI-Directed Execution ("CEO Mindset")**: When applicable, document both how
+   the product designs *for* AI (predictive/generative flows, user control,
+   fallbacks) and how the designer executed *with* AI (directing tools like
+   Figma MCP, AI coding assistants, or functional prototypes from vision to
+   working software).
+6. If historical explorations are unavailable in the repo or docs, label them
    explicitly as **reconstructed design exploration** — never pretend they
    occurred historically.
 
@@ -135,7 +166,10 @@ Load only the references relevant to your current phase:
    [references/ux-writing.md](references/ux-writing.md), and
    [references/visual-storytelling.md](references/visual-storytelling.md).
 2. Select and prioritize from the 14-section blueprint based on product type
-   and available evidence. Draft [templates/case-study-outline.md](templates/case-study-outline.md).
+   and available evidence. Build the narrative around **3–4 flagship Six-Part
+   Decision Stories** (*Title → Hook → Before → Decision → After → Result*)
+   pairing Strategic direction with Micro UI craft. Draft
+   [templates/case-study-outline.md](templates/case-study-outline.md).
 3. Choose an appropriate visual direction (e.g., Minimal Editorial, Modern
    SaaS, Premium Consumer, Experimental Creative, Enterprise Design System,
    Mobile-First, or Data-Driven).

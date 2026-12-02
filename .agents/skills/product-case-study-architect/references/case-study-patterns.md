@@ -89,10 +89,34 @@ If the actual project is a single feature, store listing, or visual campaign (li
 - Do **not** pad it with fake discovery stages to look senior.
 - Present a tight **4-to-6 section structure** (`Overview + Evidence → Brief/Problem → Key Decisions → Final Artifacts → Reflection`). Precision beats bloat.
 
+### D. Messy, Ambiguous & Constraint-First Projects
+Overly clean, frictionless case studies (*clear PRD → textbook research → tidy wireframes → spotless UI → big impact*) read like idealized fiction—and signal that the designer may struggle when real workplaces get messy. When real projects involve imperfect inputs, surface the ambiguity directly as **proof of senior adaptability**:
+1. **Classify the Input Ambiguity**:
+   - *Missing PRD / No Documentation*: Show how you inferred requirements from codebase, stakeholder calls, or product reality.
+   - *Unclear or Shifting Stakeholder Direction*: Show how you established alignment criteria and narrowed scope.
+   - *Over-Prescriptive Brief (Handed a Fixed UI or Solution)*: Show how you worked constructively inside fixed constraints while improving edge states, hierarchy, or accessibility.
+   - *Direct Dev Consultation / Compressed Timeline*: Show how you adapted artifact fidelity (e.g., skipping polished wireframes to pair directly in code or raw Figma specs).
+2. **Frame Intentional Research Compromises Actively**: Never apologize defensively for skipped primary research or usability testing when time/budget forced a trade-off. State clearly:
+   - *What* step was intentionally scoped out and *why* (deadline, sprint constraint, team size)
+   - *What* design principles, heuristics, or existing system patterns replaced it
+   - *How* that pragmatic call unblocked engineering or protected business momentum
+3. **Mine "Imperfect" Legacy Work**: Half-finished company projects or un-researched feature rescues often make stronger decision stories than clean greenfield concepts because the trade-offs are real.
+
+### E. AI-Directed Execution & Product Strategy ("CEO Mindset")
+Because AI can now generate standard UX deliverables and boilerplate templates, hiring managers look for **decision-oriented designers who direct AI as an execution multiplier** rather than manual process followers. When the project involves AI, explicitly cover one or both dimensions:
+1. **Designing *for* AI (Product Intelligence)**:
+   - How generative or predictive AI was integrated into core user journeys (reducing friction, anticipating intent, automating tedious input) rather than bolted on as a generic chat box.
+   - Decisions around **trust, latency, uncertainty, fallback states, and human-in-the-loop control**.
+2. **Building *with* AI (Vision-to-Execution Leverage)**:
+   - How the designer acted with a **"CEO mindset"**—setting product vision, making architectural and UX decisions, and directing AI tools (e.g., Figma MCP, AI coding assistants, vibe-coded functional prototypes, payment/auth integrations, or end-to-end shipped builds) to execute rapidly.
+   - **Truthfulness Guard**: Clearly separate *your* product/UX decisions, architecture choices, and review criteria from what AI tools generated or accelerated; never treat raw AI output as thoughtful design work without explaining how you steered, constrained, and verified it.
+
 ---
 
 ## 5. Quality & Pacing Checks
 
+- **Strategic-to-Micro Decision Depth**: Never showcase only high-level strategy (*"Redesigned checkout to reduce drop-off"*). Pair **Strategic Decisions** (problem reframing, IA, user-segment selection, journey sequence) with **Micro Decisions** (badge placement, icon vs. text label such as `+` → `Add`, clarifying unit copy, spacing, or toast vs. banner). Showing judgment across both layers proves senior end-to-end ownership.
+- **Decision Selection Funnel**: Mine **20–30 raw decisions** per project (including deliberate *non-decisions* like skipping formal research for speed, plus multi-iteration attempts) → shortlist the **7–10 strongest** → craft **3–4 flagship Six-Part Decision Stories** (*Title → Hook → Before → Decision → After → Result*) as the backbone of the case study.
 - **10-Second Scan Test**: Can a hiring manager read only `H1`, `H2`, bold callouts, and figure captions and still grasp Problem → Key Insight → Rejected Alternatives → Final Solution → Result?
 - **No Unexplained Galleries**: Every UI image or screen group requires a title, what user problem it solves, and what design choice it illustrates.
 - **Coherent Output Formats**:

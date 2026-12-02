@@ -32,12 +32,33 @@ Per Lexie Kane (NN/g, cited in [ux.center](https://ux.center/en/guides/ux-portfo
 
 ---
 
-## 3. The Design Decision Rationale Formula
+## 3. The Design Decision Rationale & Six-Part Story Arc
 
-Hiring managers and design directors evaluate **decision quality**. Every major product or UI decision must follow this six-part structure (derived from `Stitch`, `Adnet DS`, `JOP`, `PPN`, and `ux.center`):
+Hiring managers and design directors evaluate **decision quality** across both macro strategy and micro UI craft. Classify decisions into two levels:
+
+- **Strategic Decisions**: Product framing (e.g., recognizing a "UI visibility issue" is actually a "pricing trust issue"), segment focus, IA, and end-to-end flow architecture.
+- **Micro Decisions**: Element placement, icon vs. explicit verb/text label (`+` → `Add`), unit-clarifying microcopy, spacing, and feedback pattern choices (toast vs. banner).
+
+### The Six-Part Decision Story Arc (Narrative Format for Top 3–4 Flagship Decisions)
+When writing your **3–4 shortlisted flagship stories** for the case study (selected from a 20–30 decision inventory and 7–10 shortlist), structure each one as a tight, curiosity-driven story:
 
 ```markdown
-### Decision: [Short Action Title]
+### [Clear Title Highlighting Friction & Resolution] (`Strategic` + `Micro`)
+
+1. **Hook**: [One-line tension—what wasn't working or why the obvious fix failed]
+2. **Before the Decision**: [Failed attempts tried first—e.g., 3–4 placements/layouts—and why each broke]
+3. **The Decision & Rejected Options**: [Exact Strategic + Micro choice made, options rejected, and why it matched the user's mental model or constraint]
+4. **After the Decision**: [How the experience or UI changed once applied]
+5. **Result**: [Observed metric/time shift OR honest expected cognitive-load/discoverability impact]
+```
+
+*(Note: Parts `1–5` plus the `Title` form the complete **6-Part Decision Story**: `Title → Hook → Before → Decision → After → Result`.)*
+
+### Analytical Decision Log Format (For Audit & Supporting Docs)
+For supporting decision logs in `templates/design-decisions.md` (`Stitch`, `Adnet DS`, `JOP`, `PPN`, and `ux.center`), include the explicit analytical fields:
+
+```markdown
+### Decision: [Short Action Title] ([Strategic / Micro] · [Iterative? Yes/No])
 
 - **Problem to Solve**: [Specific user friction or architectural bottleneck]
 - **Options Considered**:
@@ -50,6 +71,13 @@ Hiring managers and design directors evaluate **decision quality**. Every major 
 ```
 
 > **Truthfulness Guard**: If reviewing an existing codebase where the original rejected alternatives were not documented, write the alternatives honestly under a subsection labeled **Reconstructed Design Exploration (Retrospective Analysis)**—never claim the original team evaluated those options unless verified in commit history, PRs, ADRs, or user input.
+
+### Writing About Messy Constraints & Intentional Compromises
+- **No Defensive Apologies**: Never write *"Unfortunately we didn't have time for user research"* as an excuse. Write the trade-off actively: *"With a 5-day launch window and no access to end users, I deferred primary interviews, audited 3 support logs and NN/g error-prevention heuristics instead, and scheduled post-release tracking."*
+- **Show Real Friction, Not Idealized Fiction**: Highlight unclear briefs, legacy tech bottlenecks, or stakeholder constraints directly—conflict and compromise prove senior decision-making.
+
+### Writing About AI-Directed Execution ("CEO Mindset")
+- **Decisions Over Tool Hype**: Avoid *"I used AI to revolutionize the design."* State the exact workflow and judgment call: *"I designed the predictive booking fallback states, synced design tokens via Figma MCP, and directed an AI coding assistant to ship a working payment-ready prototype in 2 days—personally validating edge states and accessibility."*
 
 ---
 
