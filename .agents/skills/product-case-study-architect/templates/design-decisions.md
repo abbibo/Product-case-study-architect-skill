@@ -2,6 +2,7 @@
 
 > Save populated log to `project-output/03-decisions/design-decisions.md`.
 > **Rule**: Never invent historical iterations. If exploring alternatives retrospectively from shipped code, explicitly set `Process Type: Reconstructed Design Exploration`.
+> **Microcopy Decisions**: Evaluate and document UI copy, CTA, IA label, and error/empty-state choices using [skills/ux-writing/references/interface-microcopy-patterns.md](../skills/ux-writing/references/interface-microcopy-patterns.md).
 
 ## 1. Information Architecture & Scope Trade-offs
 

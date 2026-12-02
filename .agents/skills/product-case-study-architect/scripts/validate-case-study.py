@@ -110,6 +110,143 @@ def check_cross_references(project_data: Dict[str, Any], evidence_data: Dict[str
     return errors, warnings
 
 
+AI_TELL_RULES: List[Tuple[str, str, int]] = [
+    (
+        "promotional_adjective",
+        r"\b(?:seamless(?:ly)?|effortless(?:ly)?|cutting-edge|revolutionary|revolutionizes?|game-changing|world-class|best-in-class|next-generation|hyper-personalized)\b",
+        6,
+    ),
+    (
+        "preamble_or_filler",
+        r"\b(?:in today's fast-paced|as a passionate designer|it is important to note that|it is worth noting that|in order to|serves as a (?:way|mechanism) to)\b",
+        8,
+    ),
+    (
+        "negative_parallelism",
+        r"\b(?:isn't|is not|wasn't|aren't)\s+just\b[^.\n]{1,60}(?:—|--|–|-)\s*it'?s\b",
+        8,
+    ),
+    (
+        "vague_attribution",
+        r"\b(?:studies show users|users loved the (?:clean|modern|sleek) ui)\b",
+        8,
+    ),
+    (
+        "generic_closer",
+        r"\b(?:happy exploring|enjoy the app)\b",
+        6,
+    ),
+]
+
+
+def _extract_plain_prose_paragraphs(md_text: str) -> List[str]:
+    """Return narrative paragraphs excluding headings, lists, blockquotes, tables, and code fences."""
+    cleaned = re.sub(r"```[\s\S]*?```", "\n", md_text)
+    paragraphs: List[str] = []
+    current: List[str] = []
+
+    def flush() -> None:
+        if current:
+            paragraphs.append(" ".join(current).strip())
+            current.clear()
+
+    for raw_line in cleaned.splitlines():
+        line = raw_line.strip()
+        if (
+            not line
+            or line.startswith(("#", ">", "|", "!["))
+            or re.match(r"^(?:---|\*\*\*|___)\s*$", line)
+            or re.match(r"^[-*+]\s+", line)
+            or re.match(r"^\d+\.\s+", line)
+            or re.match(r"^\*Caption:.*\*$", line, re.I)
+        ):
+            flush()
+            continue
+        current.append(line)
+    flush()
+    return [p for p in paragraphs if p]
+
+
+def audit_ux_writing_quality(md_text: str, headings: List[Tuple[str, str]]) -> Dict[str, Any]:
+    """Evaluate UX writing clarity, AI-tell patterns, paragraph pacing, and heading scannability."""
+    findings: List[Dict[str, str]] = []
+    score = 100
+
+    # Strip quoted strings when scanning prose for AI tells so critique examples aren't double-penalized
+    unquoted = re.sub(r'"[^"\n]{1,120}"', '""', md_text)
+
+    for rule_name, pattern, penalty in AI_TELL_RULES:
+        matches = re.findall(pattern, unquoted, flags=re.I)
+        if matches:
+            unique_hits = sorted({m if isinstance(m, str) else m[0] for m in matches})
+            deduction = min(penalty * len(unique_hits), penalty * 2)
+            score -= deduction
+            findings.append({
+                "rule": rule_name,
+                "severity": "medium",
+                "detail": f"Detected AI-tell / promotional phrasing ({', '.join(unique_hits[:4])}); replace with concrete user behavior or evidence.",
+            })
+
+    # Bare generic H2 labels (e.g., "## Research" without thesis subtitle or section number)
+    bare_h2 = [
+        h[1].strip()
+        for h in headings
+        if h[0] == "##" and re.match(r"^(?:research|ideation|solution|problem|overview|conclusion)$", h[1].strip(), re.I)
+    ]
+    if bare_h2:
+        score -= min(10, 4 * len(bare_h2))
+        findings.append({
+            "rule": "generic_headings",
+            "severity": "medium",
+            "detail": f"Generic H2 label(s) without thesis summary: {', '.join(bare_h2)}. Prefer thesis headings.",
+        })
+
+    # Paragraph pacing and sentence length on plain prose
+    prose_paras = _extract_plain_prose_paragraphs(md_text)
+    para_word_counts = [len(re.findall(r"\b\w+\b", p)) for p in prose_paras]
+    max_para_words = max(para_word_counts) if para_word_counts else 0
+    long_paras = [wc for wc in para_word_counts if wc > 95]
+    if long_paras:
+        score -= min(12, 6 * len(long_paras))
+        findings.append({
+            "rule": "dense_paragraphs",
+            "severity": "medium",
+            "detail": f"{len(long_paras)} prose paragraph(s) exceed 95 words (max {max_para_words}); tighten to 2-4 lines (35-65 words).",
+        })
+
+    prose_text = " ".join(prose_paras)
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", prose_text) if len(re.findall(r"\b\w+\b", s)) >= 3]
+    avg_sentence_words = (
+        round(sum(len(re.findall(r"\b\w+\b", s)) for s in sentences) / len(sentences), 1)
+        if sentences
+        else 0.0
+    )
+    if avg_sentence_words > 26.0:
+        score -= 8
+        findings.append({
+            "rule": "long_sentences",
+            "severity": "low",
+            "detail": f"Average prose sentence length is {avg_sentence_words} words (target <= 20 words).",
+        })
+
+    if re.search(r"(process|what i did)[^\n]*\n+(?:[a-zA-Z0-9\s]+,\s*){4,}[a-zA-Z0-9\s]+\.?\s*$", md_text, re.I | re.M):
+        score -= 10
+        findings.append({
+            "rule": "tool_list_dump",
+            "severity": "medium",
+            "detail": "Comma-separated tool/deliverable list without decision rationale.",
+        })
+
+    score = max(0, min(100, score))
+    return {
+        "writing_score": score,
+        "avg_sentence_words": avg_sentence_words,
+        "max_paragraph_words": max_para_words,
+        "findings": findings,
+        "passed_writing_gate": score >= 85,
+    }
+
+
 def analyze_case_study_markdown(
     md_text: str,
     project_data: Optional[Dict[str, Any]] = None,
@@ -272,6 +409,11 @@ def analyze_case_study_markdown(
     if not re.search(r"\b(rejected|dropped|instead of|alternative|pivoted)\b", low):
         gaps.append("Explicitly explain rejected alternatives and trade-offs.")
 
+    writing_audit = audit_ux_writing_quality(md_text, headings)
+    for wf in writing_audit["findings"]:
+        if wf["rule"] != "tool_list_dump":
+            warnings.append(f"[UX Writing · {wf['rule']}] {wf['detail']}")
+
     return {
         "word_count": word_count,
         "heading_count": len(headings),
@@ -280,6 +422,7 @@ def analyze_case_study_markdown(
         "total_score": total_score,
         "target_met": total_score >= 85 and not anti_fabrication_errors,
         "anti_fabrication_errors": anti_fabrication_errors,
+        "writing_audit": writing_audit,
         "warnings": warnings,
         "gaps": gaps,
     }
@@ -287,11 +430,13 @@ def analyze_case_study_markdown(
 
 def render_validation_report(res: Dict[str, Any]) -> str:
     md_audit = res.get("markdown_audit") or {}
+    writing_audit = md_audit.get("writing_audit") or {}
     lines = [
         "# Case Study Validation & Quality Scorecard Report",
         "",
         f"- **Valid Schemas & Cross-Refs**: `{res['schemas_valid']}`",
         f"- **Quality Scorecard**: `{md_audit.get('total_score', 0)} / 100` (Target >= 85: `{md_audit.get('target_met', False)}`)",
+        f"- **UX Writing Quality Score**: `{writing_audit.get('writing_score', 0)} / 100` (Avg Sentence: `{writing_audit.get('avg_sentence_words', 0)}w`, Max Paragraph: `{writing_audit.get('max_paragraph_words', 0)}w`)",
         "",
         "## Scorecard Breakdown",
         "",
@@ -300,6 +445,13 @@ def render_validation_report(res: Dict[str, Any]) -> str:
     ]
     for cat, val in (md_audit.get("scorecard") or {}).items():
         lines.append(f"| `{cat}` | {val['score']} | {val['max']} |")
+
+    lines.extend(["", "## UX Writing Findings", ""])
+    wf_list = writing_audit.get("findings") or []
+    for wf in wf_list:
+        lines.append(f"- **[{wf['severity'].upper()}] `{wf['rule']}`**: {wf['detail']}")
+    if not wf_list:
+        lines.append("- Clean: zero AI-tell, heading, or paragraph-density findings.")
 
     lines.extend(["", "## Errors (Must Fix)", ""])
     all_errors = res["schema_errors"] + res["cross_ref_errors"] + md_audit.get("anti_fabrication_errors", [])
@@ -372,6 +524,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--evidence", help="Path to evidence-register.json.")
     parser.add_argument("--output", help="Optional path to write Markdown validation report.")
     parser.add_argument("--min-score", type=int, default=0, help="Fail with exit code 1 if score is below threshold.")
+    parser.add_argument("--min-writing-score", type=int, default=0, help="Fail with exit code 1 if UX writing score is below threshold.")
     args = parser.parse_args(argv)
 
     if not any([args.case_study, args.project_data, args.evidence]):
@@ -389,17 +542,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(report_md, encoding="utf-8")
 
-    score = (result.get("markdown_audit") or {}).get("total_score", 0)
+    md_audit = result.get("markdown_audit") or {}
+    score = md_audit.get("total_score", 0)
+    writing_score = (md_audit.get("writing_audit") or {}).get("writing_score", 0)
     print(json.dumps({
         "passed": result["passed"],
         "schemas_valid": result["schemas_valid"],
         "score": score,
-        "errors": result["schema_errors"] + result["cross_ref_errors"] + ((result.get("markdown_audit") or {}).get("anti_fabrication_errors", [])),
+        "writing_score": writing_score,
+        "errors": result["schema_errors"] + result["cross_ref_errors"] + md_audit.get("anti_fabrication_errors", []),
     }, indent=2))
 
     if not result["passed"]:
         return 1
     if args.min_score and result.get("markdown_audit") and score < args.min_score:
+        return 1
+    if args.min_writing_score and result.get("markdown_audit") and writing_score < args.min_writing_score:
         return 1
     return 0
 

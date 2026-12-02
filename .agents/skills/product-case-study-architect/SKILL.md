@@ -75,15 +75,22 @@ Load only the references relevant to your current phase:
 
 | Phase / Need | Reference File to Read |
 |---|---|
+| Integrated UX writing, microcopy & AI-tell editing rules *(Always active for copy & prose)* | [skills/ux-writing/SKILL.md](skills/ux-writing/SKILL.md) |
 | Portfolio art direction & structural benchmarks | [references/portfolio-benchmark-analysis.md](references/portfolio-benchmark-analysis.md) |
 | Narrative structure & project-type prioritization | [references/case-study-patterns.md](references/case-study-patterns.md) |
 | Repository scanning & 4-tier feature classification | [references/codebase-analysis.md](references/codebase-analysis.md) |
 | UX research methods, personas, journeys & IA | [references/design-research-methods.md](references/design-research-methods.md) |
 | Problem framing, JTBD, prioritization & HEART | [references/product-strategy.md](references/product-strategy.md) |
-| Decision rationale writing & scannable UX copy | [references/ux-writing.md](references/ux-writing.md) |
+| Case-study storytelling bridge & Six-Part Decision Arc | [references/ux-writing.md](references/ux-writing.md) |
 | Art direction archetypes, mockups & web Output B | [references/visual-storytelling.md](references/visual-storytelling.md) |
 | WCAG 2.2 AA, M3, Apple HIG & Laws of UX checks | [references/accessibility.md](references/accessibility.md) |
 | Anti-fabrication rules, traceability & scorecard | [references/evidence-and-truthfulness.md](references/evidence-and-truthfulness.md) |
+
+> **Automatic Companion Activation (`ux-writing`):** Whenever drafting,
+> auditing, or editing any case study prose, research insight, persona, journey,
+> UI microcopy evaluation, or web presentation (`Output A/B/C`), automatically
+> load and follow [skills/ux-writing/SKILL.md](skills/ux-writing/SKILL.md) and
+> its supporting checklists.
 
 ## End-to-End Execution Workflow
 
@@ -101,7 +108,8 @@ Load only the references relevant to your current phase:
    - `python scripts/inspect-repository.py <path-or-zip> --output-dir project-output/01-discovery`
    - `python scripts/collect-assets.py <path-or-zip> --output-dir project-output/01-discovery`
 3. Inspect key routes, layouts, state handling (loading, empty, error), auth
-   roles, design tokens, and accessibility attributes directly in source files.
+   roles, design tokens, UI copy/terminology drift, and accessibility attributes
+   directly in source files.
 4. For web apps that can be run locally without credential blocks, start the
    dev server and inspect rendered UI states; for mobile apps, inspect screen
    trees, navigation graphs, and preview configs.
@@ -115,21 +123,29 @@ Load only the references relevant to your current phase:
 ### Step 3 — Product, User & UX Analysis (Layer 02)
 
 1. Read [references/design-research-methods.md](references/design-research-methods.md),
-   [references/product-strategy.md](references/product-strategy.md), and
-   [references/accessibility.md](references/accessibility.md) as needed.
+   [references/product-strategy.md](references/product-strategy.md),
+   [references/accessibility.md](references/accessibility.md), and
+   [skills/ux-writing/SKILL.md](skills/ux-writing/SKILL.md) as needed.
 2. Complete [templates/problem-definition.md](templates/problem-definition.md),
    [templates/research-analysis.md](templates/research-analysis.md),
    [templates/competitive-analysis.md](templates/competitive-analysis.md), and
    [templates/user-journey.md](templates/user-journey.md) under
-   `project-output/02-analysis/`.
-3. **Zero-Fabrication Guard**: Never invent user interviews, quotes, survey
+   `project-output/02-analysis/`. When evaluating product UI copy or IA labels,
+   log terminology and Strip-Mode defects in `project-output/02-analysis/ux-copy-audit.md`
+   using [skills/ux-writing/templates/ux-copy-audit-and-rewrite.md](skills/ux-writing/templates/ux-copy-audit-and-rewrite.md).
+3. Apply `ux-writing` synthesis rules: filter personas through the Relevance
+   Test, separate journeys by single actor, and tie every insight directly to a
+   design opportunity.
+4. **Zero-Fabrication Guard**: Never invent user interviews, quotes, survey
    percentages, or usability participants. If primary research is absent, label
    user segments as *hypothesis-based proto-personas* and record research gaps.
 
 ### Step 4 — Design Process & Decision Intelligence (Layer 02)
 
-1. Document IA (sitemap, hierarchy), critical user flows (using Mermaid
-   diagrams), UI/token architecture, and accessibility conformance.
+1. Document IA (sitemap, navigation labels, hierarchy), critical user flows
+   (using Mermaid diagrams), UI/token architecture, microcopy improvements (per
+   [skills/ux-writing/references/interface-microcopy-patterns.md](skills/ux-writing/references/interface-microcopy-patterns.md)),
+   and accessibility conformance.
 2. **Strategic-to-Micro Decision Inventory**: Mine the project for **20–30 raw
    decisions** (including intentional *non-decisions* such as skipping formal
    research to ship on time, plus iterative attempts) in
@@ -163,7 +179,8 @@ Load only the references relevant to your current phase:
 ### Step 5 — Narrative Architecture & Art Direction (Layer 03)
 
 1. Read [references/case-study-patterns.md](references/case-study-patterns.md),
-   [references/ux-writing.md](references/ux-writing.md), and
+   [references/ux-writing.md](references/ux-writing.md),
+   [skills/ux-writing/SKILL.md](skills/ux-writing/SKILL.md), and
    [references/visual-storytelling.md](references/visual-storytelling.md).
 2. Select and prioritize from the 14-section blueprint based on product type
    and available evidence. Build the narrative around **3–4 flagship Six-Part
@@ -184,14 +201,19 @@ Produce requested outputs in `project-output/`:
   using [templates/final-case-study.md](templates/final-case-study.md).
 - **Output B (Portfolio Web Presentation)**: Responsive, accessible,
   SEO-structured web implementation matching the selected visual direction
-  while preserving product accuracy.
+  while preserving product accuracy and UI copy accessibility.
 - **Output C (Presentation Outline)**: Interview-ready slide/talking-point
   outline in `project-output/04-final-case-study/presentation-outline.md`.
 - **Output D (Supporting Audit & Evidence Artifacts)**: Discovery, analysis,
   decisions, `project-data.json` ([schemas/project-data.schema.json](schemas/project-data.schema.json)),
   and `evidence-register.json` ([schemas/evidence.schema.json](schemas/evidence.schema.json)).
 
-Before delivering final outputs, run:
+Before delivering final outputs:
+
+1. Run the **12-Question Pre-Ship Writing Gate & AI-Tell Strip Pass** in
+   [skills/ux-writing/templates/case-study-writing-checklist.md](skills/ux-writing/templates/case-study-writing-checklist.md)
+   across prose, headings, UI microcopy recommendations, and image alt text.
+2. Run the automated schema, anti-fabrication, and writing audit validator:
 
 ```bash
 python scripts/validate-case-study.py \

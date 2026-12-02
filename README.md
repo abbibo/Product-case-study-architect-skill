@@ -1,6 +1,6 @@
 # Product Case Study Architect (UX Case Study Builder)
 
-**Latest Version:** `v1.1.0` · **License:** [MIT](.agents/skills/product-case-study-architect/LICENSE)
+**Latest Version:** `v1.2.0` · **License:** [MIT](.agents/skills/product-case-study-architect/LICENSE)
 
 An AI agent skill that investigates real product repositories, design files, and live sites to produce senior-level, evidence-based UI/UX case studies, discovery audits, and portfolio-ready web presentations.
 
@@ -8,10 +8,18 @@ An AI agent skill that investigates real product repositories, design files, and
 
 ## Download Latest Version
 
-- **Direct Download (`v1.1.0`):** [Download `product-case-study-architect-v1.1.0.zip`](https://github.com/abbibo/product-case-study-architect-skill/raw/main/product-case-study-architect-v1.1.0.zip)
-- **Repository Package (`v1.1.0`):** [`product-case-study-architect-v1.1.0.zip`](./product-case-study-architect-v1.1.0.zip)
-- **Previous Release (`v1.0.0`):** [`product-case-study-architect-v1.0.0.zip`](./product-case-study-architect-v1.0.0.zip)
+- **Direct Download (`v1.2.0`):** [Download `product-case-study-architect-v1.2.0.zip`](https://github.com/abbibo/product-case-study-architect-skill/raw/main/product-case-study-architect-v1.2.0.zip)
+- **Repository Package (`v1.2.0`):** [`product-case-study-architect-v1.2.0.zip`](./product-case-study-architect-v1.2.0.zip)
+- **Previous Releases:** [`v1.1.0`](./product-case-study-architect-v1.1.0.zip) · [`v1.0.0`](./product-case-study-architect-v1.0.0.zip)
 - **All Releases:** [GitHub Releases](https://github.com/abbibo/product-case-study-architect-skill/releases)
+
+---
+
+## Integrated UX Writing Skill (`v1.2.0`)
+
+- **Dedicated Companion Skill (`skills/ux-writing/`):** Embedded inside `.agents/skills/product-case-study-architect/skills/ux-writing/` and registered via `.agents/skills.json` for standalone or integrated activation.
+- **Synthesized Standards:** Combines content design, terminology inventorying, Strip-Mode AI-tell removal, UI state/microcopy formulas, WCAG 2.2 AA & i18n copy rules, Relevance-Tested personas, single-actor journeys, and senior Product Designer storytelling ([Attribution & MIT Notices](.agents/skills/product-case-study-architect/skills/ux-writing/ATTRIBUTION.md)).
+- **Automated Writing Quality Gate:** `scripts/validate-case-study.py` validates both the 100-point Case Study Scorecard and UX Writing Quality (`--min-writing-score`).
 
 ---
 
@@ -27,7 +35,7 @@ An AI agent skill that investigates real product repositories, design files, and
 ## Quick Install
 
 ### Option 1 — Download & Extract ZIP
-1. Download [`product-case-study-architect-v1.1.0.zip`](https://github.com/abbibo/product-case-study-architect-skill/raw/main/product-case-study-architect-v1.1.0.zip).
+1. Download [`product-case-study-architect-v1.2.0.zip`](https://github.com/abbibo/product-case-study-architect-skill/raw/main/product-case-study-architect-v1.2.0.zip).
 2. Extract it into your project's `.agents/skills/` folder (workspace install) or your global skills folder:
    - **Workspace:** `<your-workspace>/.agents/skills/product-case-study-architect/SKILL.md`
    - **Windows (Global):** `C:\Users\<YourUser>\.gemini\config\skills\product-case-study-architect\SKILL.md`

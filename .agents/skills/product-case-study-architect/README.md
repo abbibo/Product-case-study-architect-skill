@@ -1,8 +1,8 @@
 # Product Case Study Architect
 
-**Version:** `1.1.0` · **License:** [MIT](LICENSE) · **Architecture:** Antigravity Progressive-Disclosure Agent Skill
+**Version:** `1.2.0` · **License:** [MIT](LICENSE) · **Architecture:** Antigravity Progressive-Disclosure Agent Skill
 
-An evidence-based UI/UX & Product Design intelligence skill that inspects real codebases, archives, live websites, and design artifacts to produce senior-level product discovery reports, decision logs, written case studies, presentation outlines, and portfolio-ready web experiences.
+An evidence-based UI/UX & Product Design intelligence skill—bundled with an integrated, reusable [`ux-writing`](skills/ux-writing/SKILL.md) skill—that inspects real codebases, archives, live websites, and design artifacts to produce senior-level product discovery reports, microcopy audits, decision logs, written case studies, presentation outlines, and portfolio-ready web experiences.
 
 ---
 
@@ -40,9 +40,17 @@ Workspace skills live under `.agents/skills/` at the repository root and are aut
 ```text
 <your-workspace>/
 └── .agents/
+    ├── skills.json                              # Registers nested skills/ux-writing/ for standalone discovery
     └── skills/
         └── product-case-study-architect/
             ├── SKILL.md
+            ├── skills/
+            │   └── ux-writing/                  # Integrated & reusable UX Writing Skill
+            │       ├── SKILL.md
+            │       ├── ATTRIBUTION.md
+            │       ├── references/
+            │       ├── templates/
+            │       └── examples/
             ├── references/
             ├── templates/
             ├── schemas/
@@ -51,7 +59,7 @@ Workspace skills live under `.agents/skills/` at the repository root and are aut
             └── tests/
 ```
 
-If installing from `product-case-study-architect-v1.1.0.zip`, extract it directly into `<your-workspace>/.agents/skills/` so `SKILL.md` resolves at `.agents/skills/product-case-study-architect/SKILL.md`.
+If installing from `product-case-study-architect-v1.2.0.zip`, extract it directly into `<your-workspace>/.agents/skills/` so `SKILL.md` resolves at `.agents/skills/product-case-study-architect/SKILL.md` (and optionally add `.agents/skills.json` pointing to `.agents/skills/product-case-study-architect/skills` for standalone `ux-writing` discovery).
 
 ### Option B — Global Installation (Available Across All Workspaces)
 Extract `product-case-study-architect/` into your global Antigravity configuration directory:
@@ -166,16 +174,18 @@ When supplying reference portfolios or inspiration links:
 
 ### Adding Modules
 - **New Methodology Guide**: Add a `.md` file in `references/` and link it in the progressive-disclosure table in `SKILL.md`.
+- **Integrated Companion Skills**: Reusable companion skills (such as `skills/ux-writing/`) live under `skills/` inside `product-case-study-architect/` and are registered in `.agents/skills.json` for standalone discovery.
 - **New Domain Template**: Add a `.md` template in `templates/` matching existing field conventions.
 - **Additional Quality Rules**: Extend `analyze_case_study_markdown()` in `scripts/validate-case-study.py` and add regression tests in `tests/`.
 
 ### Running the Automated Test Suite
-Run the three test scripts directly with Python 3 (note: filenames use hyphens per the skill layout spec, so invoke each script directly rather than dotted `unittest` module discovery):
+Run the four test scripts directly with Python 3 (note: filenames use hyphens per the skill layout spec, so invoke each script directly rather than dotted `unittest` module discovery):
 
 ```bash
 python tests/test-evidence-validation.py -v
 python tests/test-project-schema.py -v
 python tests/test-case-study-structure.py -v
+python tests/test-ux-writing-quality.py -v
 ```
 
 ---

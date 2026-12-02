@@ -5,6 +5,14 @@ All notable changes to **Product Case Study Architect** will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- **Unified `ux-writing` Companion Skill (`skills/ux-writing/`)**: Installed a dedicated, reusable UX writing & content design skill inside `product-case-study-architect/skills/ux-writing/` (registered for workspace discovery in `.agents/skills.json`), synthesizing best practices from `content-designer/ux-writing-skill`, `humbleteam/ux-writing`, `rshokhnur/skills`, `jakubkrehel/skills`, and `tommyjepsen/awesome-ux-skills` with full license attribution in `skills/ux-writing/ATTRIBUTION.md`.
+- **Automatic Integration Across All Three Layers**: Connected `product-case-study-architect/SKILL.md`, `references/ux-writing.md`, and core templates to `skills/ux-writing/` for terminology inventorying, Strip-Mode microcopy audits, Relevance-Tested personas, single-actor journeys, 16-pattern AI-tell elimination, and the 12-question Pre-Ship Writing Gate.
+- **Automated UX Writing Validator & Regression Suite**: Extended `scripts/validate-case-study.py` with `audit_ux_writing_quality()` and `--min-writing-score`, plus `tests/test-ux-writing-quality.py` regression tests.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

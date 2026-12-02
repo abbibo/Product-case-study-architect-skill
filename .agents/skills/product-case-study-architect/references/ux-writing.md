@@ -1,99 +1,71 @@
-# UX Writing & Senior Case Study Storytelling
+# UX Writing & Case Study Storytelling Bridge (Layer 03)
 
-This module defines writing craft for **Layer 03 (Storytelling Intelligence)**—ensuring every generated case study reads like a crisp, thoughtful senior product designer rather than generic AI prose or an unexplained list of tools.
+This module connects `product-case-study-architect` to the dedicated
+[`ux-writing`](../skills/ux-writing/SKILL.md) skill so universal UX writing,
+microcopy surface rules, terminology auditing, accessibility copy, and AI-tell
+editing live in one canonical place without duplication.
 
----
-
-## 1. Designing for the 2-Minute Portfolio Scan
-
-Research by Nielsen Norman Group (Rachel Krause, 204 UX hiring professionals; Maria Rosala & Krause, 200+ hiring managers — cited in [ux.center](https://ux.center/en/guides/ux-portfolio/)) and [Lyssna](https://www.lyssna.com/blog/ux-designer-portfolio/) confirms hiring managers rarely read case studies word-for-word on first pass. They **scan** for judgment, role clarity, and proof.
-
-### Three Structural Rules for Scannability
-
-1. **Thesis Headings Over Generic Labels**:
-   - *Weak*: `## Research` → `## Ideation` → `## Solution`
-   - *Senior*: `## Research: Artists Avoid Prompt-Only AI and Draft via "Punch-In" Loops` (or an eyebrow `RESEARCH` paired with a headline thesis, as seen in `Untitled × Lyrics`, `Stitch`, and `JenBeauty`).
-2. **Concise Paragraphs + High-Contrast Callouts**:
-   - Keep body paragraphs to **2–4 lines** (roughly 35–65 words).
-   - Pull problem statements, research constraints, key insights, and trade-offs into structured callout cards, tables, or numbered principles.
-3. **Lead With the "So What?"**:
-   - As Margaret Fu (Kickstarter) notes in Lyssna's guide, never drop an artifact (persona, affinity map, sitemap, wireframe) without stating **what you learned from it and what changed in the product because of it**.
+> **Mandatory Load:** Before drafting or editing any case study section,
+> research insight, persona, journey narrative, UI copy audit, or web copy
+> (`Output A`, `Output B`, `Output C`), read:
+> - [../skills/ux-writing/SKILL.md](../skills/ux-writing/SKILL.md)
+> - [../skills/ux-writing/references/case-study-storytelling-and-editing.md](../skills/ux-writing/references/case-study-storytelling-and-editing.md)
+> - [../skills/ux-writing/templates/case-study-writing-checklist.md](../skills/ux-writing/templates/case-study-writing-checklist.md)
 
 ---
 
-## 2. Explicit "I" vs. "We" Ownership
+## 1. Architect-Specific Narrative Contracts
 
-Per Lexie Kane (NN/g, cited in [ux.center](https://ux.center/en/guides/ux-portfolio/)) and [Google UX Design Portfolio Tips](https://services.google.com/fh/files/misc/ux_design_portfolio_tips_19.pdf):
+Apply these structural formats alongside the prose and microcopy rules in
+`skills/ux-writing/`:
 
-- Use **"I"** for work you personally executed or led (*"I audited 18 existing screens and mapped 5 inconsistent button implementations"*).
-- Use **"we"** only for shared team execution, and clarify team composition in the overview (*"Alongside 1 PM and 2 engineers, I owned the interaction model while the PM led stakeholder interviews"*).
-- Credit teammates or collaborators by role (or name if supplied) rather than claiming sole authorship over multi-person engineering or product work.
-- **Anti-Pattern Warning**: Avoid passive-voice or tool-list summaries (`"Designed wireframes, user flows, prototypes in Figma"`). Explain *why* you chose each step and *what decision* came out of it.
-
----
-
-## 3. The Design Decision Rationale & Six-Part Story Arc
-
-Hiring managers and design directors evaluate **decision quality** across both macro strategy and micro UI craft. Classify decisions into two levels:
-
-- **Strategic Decisions**: Product framing (e.g., recognizing a "UI visibility issue" is actually a "pricing trust issue"), segment focus, IA, and end-to-end flow architecture.
-- **Micro Decisions**: Element placement, icon vs. explicit verb/text label (`+` → `Add`), unit-clarifying microcopy, spacing, and feedback pattern choices (toast vs. banner).
-
-### The Six-Part Decision Story Arc (Narrative Format for Top 3–4 Flagship Decisions)
-When writing your **3–4 shortlisted flagship stories** for the case study (selected from a 20–30 decision inventory and 7–10 shortlist), structure each one as a tight, curiosity-driven story:
+### Six-Part Decision Story Arc (Flagship `3–4` Stories in Case Study)
+Mined from your `20–30` Strategic-to-Micro decision inventory (`7–10`
+shortlisted), structure each showcase decision around concrete conflict and
+judgment:
 
 ```markdown
-### [Clear Title Highlighting Friction & Resolution] (`Strategic` + `Micro`)
+### [Clear Title Framing Friction & Resolution] (`Strategic` + `Micro`)
 
 1. **Hook**: [One-line tension—what wasn't working or why the obvious fix failed]
-2. **Before the Decision**: [Failed attempts tried first—e.g., 3–4 placements/layouts—and why each broke]
-3. **The Decision & Rejected Options**: [Exact Strategic + Micro choice made, options rejected, and why it matched the user's mental model or constraint]
-4. **After the Decision**: [How the experience or UI changed once applied]
-5. **Result**: [Observed metric/time shift OR honest expected cognitive-load/discoverability impact]
+2. **Before the Decision**: [Failed attempts tried first and why each broke]
+3. **The Decision & Rejected Options**: [Exact Strategic + Micro choice made, rejected alternatives, and why each lost]
+4. **After the Decision**: [How the experience, flow, or microcopy changed]
+5. **Result**: [Observed metric/code delta OR honest expected cognitive-load/discoverability impact]
 ```
 
-*(Note: Parts `1–5` plus the `Title` form the complete **6-Part Decision Story**: `Title → Hook → Before → Decision → After → Result`.)*
+*(Parts `1–5` plus the `Title` form the complete 6-Part Story Arc:
+`Title → Hook → Before → Decision → After → Result`.)*
 
-### Analytical Decision Log Format (For Audit & Supporting Docs)
-For supporting decision logs in `templates/design-decisions.md` (`Stitch`, `Adnet DS`, `JOP`, `PPN`, and `ux.center`), include the explicit analytical fields:
+### Analytical Decision Log Format (`templates/design-decisions.md`)
+For audit logs (`project-output/03-decisions/design-decisions.md`), document:
 
 ```markdown
 ### Decision: [Short Action Title] ([Strategic / Micro] · [Iterative? Yes/No])
 
-- **Problem to Solve**: [Specific user friction or architectural bottleneck]
+- **Problem to Solve**: [Specific user friction, IA flaw, or microcopy defect]
 - **Options Considered**:
   1. *[Option A]* — [How it worked]
   2. *[Option B]* — [How it worked]
   3. *[Option C — Selected]* — [How it worked]
-- **Why [Option C] Won**: [Evidence, user mental model, accessibility, or system scalability reason]
-- **Why Others Were Rejected**: [Explicit trade-offs—e.g., rigidity, circular dependency risk, breaking 2,000+ active users]
-- **User & Technical Impact**: [Benefit to user workflow + engineering/business trade-off accepted]
+- **Why [Option C] Won**: [Evidence, user mental model, WCAG/UX law, or scalability fit]
+- **Why Others Were Rejected**: [Explicit trade-offs—rigidity, blind-approval risk, breaking active users]
+- **User & Technical Impact**: [Workflow gain + engineering/business trade-off accepted]
 ```
 
-> **Truthfulness Guard**: If reviewing an existing codebase where the original rejected alternatives were not documented, write the alternatives honestly under a subsection labeled **Reconstructed Design Exploration (Retrospective Analysis)**—never claim the original team evaluated those options unless verified in commit history, PRs, ADRs, or user input.
-
-### Writing About Messy Constraints & Intentional Compromises
-- **No Defensive Apologies**: Never write *"Unfortunately we didn't have time for user research"* as an excuse. Write the trade-off actively: *"With a 5-day launch window and no access to end users, I deferred primary interviews, audited 3 support logs and NN/g error-prevention heuristics instead, and scheduled post-release tracking."*
-- **Show Real Friction, Not Idealized Fiction**: Highlight unclear briefs, legacy tech bottlenecks, or stakeholder constraints directly—conflict and compromise prove senior decision-making.
-
-### Writing About AI-Directed Execution ("CEO Mindset")
-- **Decisions Over Tool Hype**: Avoid *"I used AI to revolutionize the design."* State the exact workflow and judgment call: *"I designed the predictive booking fallback states, synced design tokens via Figma MCP, and directed an AI coding assistant to ship a working payment-ready prototype in 2 days—personally validating edge states and accessibility."*
+> **Truthfulness Guard:** When reviewing an existing repository without
+> documented historical explorations, place alternatives under
+> **Reconstructed Design Exploration (Retrospective Analysis)**—never claim the
+> original team considered options unverified by commits, PRs, ADRs, or intake
+> notes.
 
 ---
 
-## 4. Product Microcopy & UI State Writing
+## 2. How `ux-writing` Enhances Each Layer
 
-When analyzing or proposing UI improvements inside a case study, evaluate the product's own UX writing across four critical surfaces:
-
-1. **Action Labels**: Specific verb + object (`"Save alignment link"` vs. `"Submit"` or `"OK"`).
-2. **Empty States**: Explain *why* the view is empty and offer a clear primary action—never leave a blank table or generic `"No data"`.
-3. **Error Messages**: Plain language stating *what happened*, *why* (without exposing stack traces), and *how to recover* (Nielsen Heuristic #9).
-4. **Progressive Disclosure Hints**: Clear helper copy explaining unfamiliar domain constraints (e.g., why a Key Result needs an owner or why permission levels restrict editing).
-
----
-
-## 5. Voice & Tone Guardrails
-
-- **Direct, Analytical, Grounded**: Prefer concrete nouns and verbs (`"cut 3 form steps into 1 grouped flow"`) over buzzwords (`"revolutionized a seamless, frictionless, intuitive paradigm"`).
-- **Ban Empty Filler**: Strip phrases like *"In today's fast-paced digital world"*, *"As a passionate designer"*, and *"Users loved the clean modern UI"* (unless quoting a verified participant).
-- **Standalone Clarity** (Google UX Portfolio Tips): Ensure a stranger reading cold—without you presenting live—understands the domain jargon, user constraints, why every screen looks the way it does, and what proof supports every claim.
+| Layer / Step | What `skills/ux-writing/` Governs | Key Artifact / Reference |
+|---|---|---|
+| **Layer 01–02 Discovery & Analysis** | Terminology inventory (noun/verb glossary), Strip-Mode audit of existing CTAs/errors/empty/loading/auth states, IA label clarity | [ux-copy-audit-and-rewrite.md](../skills/ux-writing/templates/ux-copy-audit-and-rewrite.md) |
+| **Layer 02 Personas & Insights** | Relevance-Tested proto-personas, single-actor journey narrative clarity, 4-part insight synthesis (`Observation -> Evidence -> Implication -> Opportunity`) | [case-study-storytelling-and-editing.md](../skills/ux-writing/references/case-study-storytelling-and-editing.md) |
+| **Layer 02 Micro Decisions** | Evaluating or rewriting product UI microcopy (`+` → `Add invoice`, cause-specific validation, Undo toasts vs. destructive modals, AI trust copy) | [interface-microcopy-patterns.md](../skills/ux-writing/references/interface-microcopy-patterns.md) |
+| **Layer 03 Output A / B / C** | Senior Product Designer voice, thesis headings, 2–4 line paragraphs, explicit `"I"` vs. `"we"` ownership, active messy-constraint & CEO-mindset framing, WCAG/i18n copy hygiene, 16-pattern AI-tell sweep | [case-study-writing-checklist.md](../skills/ux-writing/templates/case-study-writing-checklist.md) |

@@ -1,7 +1,7 @@
 # User Journey & Experience Flow Mapping
 
 > Save populated artifact to `project-output/02-analysis/user-journey.md`.
-> Distinguish **observed current-state flows** from **proposed future-state journeys**.
+> Distinguish **observed current-state flows** from **proposed future-state journeys**, and keep one actor + one scenario per journey map per [skills/ux-writing/references/case-study-storytelling-and-editing.md](../skills/ux-writing/references/case-study-storytelling-and-editing.md).
 
 ## 1. Actor & Scenario
 

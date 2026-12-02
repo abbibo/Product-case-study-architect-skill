@@ -1,7 +1,7 @@
 # Case Study Narrative Outline & Presentation Plan
 
 > Save populated outline to `project-output/04-final-case-study/case-study-outline.md` (Output C).
-> Prioritize sections based on actual project scope and evidence. Compress or omit sections that lack honest substance.
+> Prioritize sections based on actual project scope and evidence. Compress or omit sections that lack honest substance, and follow thesis-heading & 2–4 line pacing rules from [skills/ux-writing/SKILL.md](../skills/ux-writing/SKILL.md).
 
 ## 1. Narrative Strategy
 

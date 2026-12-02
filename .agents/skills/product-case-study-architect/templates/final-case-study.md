@@ -1,6 +1,7 @@
 # `<Project Name>`: `<Compelling Positioning Headline>`
 
 > **Visual Direction**: `<Selected Archetype>` · **Status**: `<Shipped / Beta / MVP / Concept>` · **Evidence Register**: `evidence-register.json`
+> **Writing Standard**: Apply [skills/ux-writing/SKILL.md](../skills/ux-writing/SKILL.md) and pass the [12-Question Pre-Ship Gate](../skills/ux-writing/templates/case-study-writing-checklist.md) before validating.
 
 ---
 

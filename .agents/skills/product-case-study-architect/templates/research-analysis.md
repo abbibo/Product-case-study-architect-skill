@@ -2,6 +2,7 @@
 
 > Save populated analysis to `project-output/02-analysis/research-analysis.md`.
 > **Anti-Fabrication Rule**: Never invent interview transcripts, participant quotes, demographics, or survey percentages. If primary user research was not conducted, mark segments as **Hypothesis-Based Proto-Personas** and document the gap transparently.
+> **UX Writing Check**: Apply the **Relevance Test** (*"Would this detail change a design decision?"*) and 4-part insight synthesis rules in [skills/ux-writing/references/case-study-storytelling-and-editing.md](../skills/ux-writing/references/case-study-storytelling-and-editing.md).
 
 ## 1. Research Scope & Transparency Disclosure
 
