@@ -8,9 +8,11 @@ An AI agent skill that investigates real product repositories, design files, and
 
 ## Download Latest Version
 
+> **Release Retention Note:** Only the latest skill versions are kept in the repository (`v1.2.0` and `v1.1.0`); older packages (such as `v1.0.0`) are removed once superseded.
+
 - **Direct Download (`v1.2.0`):** [Download `product-case-study-architect-v1.2.0.zip`](https://github.com/abbibo/product-case-study-architect-skill/raw/main/product-case-study-architect-v1.2.0.zip)
 - **Repository Package (`v1.2.0`):** [`product-case-study-architect-v1.2.0.zip`](./product-case-study-architect-v1.2.0.zip)
-- **Previous Releases:** [`v1.1.0`](./product-case-study-architect-v1.1.0.zip) · [`v1.0.0`](./product-case-study-architect-v1.0.0.zip)
+- **Previous Retained Release (`v1.1.0`):** [`product-case-study-architect-v1.1.0.zip`](./product-case-study-architect-v1.1.0.zip)
 - **All Releases:** [GitHub Releases](https://github.com/abbibo/product-case-study-architect-skill/releases)
 
 ---

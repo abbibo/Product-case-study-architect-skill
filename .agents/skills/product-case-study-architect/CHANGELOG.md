@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Automatic Integration Across All Three Layers**: Connected `product-case-study-architect/SKILL.md`, `references/ux-writing.md`, and core templates to `skills/ux-writing/` for terminology inventorying, Strip-Mode microcopy audits, Relevance-Tested personas, single-actor journeys, 16-pattern AI-tell elimination, and the 12-question Pre-Ship Writing Gate.
 - **Automated UX Writing Validator & Regression Suite**: Extended `scripts/validate-case-study.py` with `audit_ux_writing_quality()` and `--min-writing-score`, plus `tests/test-ux-writing-quality.py` regression tests.
 
+### Removed
+
+- Pruned legacy `product-case-study-architect-v1.0.0.zip` from the repository root under the release retention policy (retaining only the latest packages: `v1.2.0` and `v1.1.0`).
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
